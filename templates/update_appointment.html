@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+
+{% block title %}Update Appointment{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-8">
+        <div class="card">
+            <div class="card-header bg-success text-white">
+                <h3 class="mb-0"><i class="fas fa-edit"></i> Update Appointment</h3>
+            </div>
+            <div class="card-body">
+                <h5>Patient: {{ appointment.patient_name }}</h5>
+                <p><strong>Symptoms:</strong> {{ appointment.symptoms }}</p>
+                <hr>
+                <form method="POST">
+                    <div class="mb-3">
+                        <label class="form-label">Diagnosis</label>
+                        <textarea name="diagnosis" class="form-control" rows="3">{{ appointment.diagnosis }}</textarea>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Prescription</label>
+                        <textarea name="prescription" class="form-control" rows="4">{{ appointment.prescription }}</textarea>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Status</label>
+                        <select name="status_id" class="form-select">
+                            {% for status in statuses %}
+                                <option value="{{ status.status_id }}" {% if status.status_id == appointment.status_id %}selected{% endif %}>
+                                    {{ status.status_name }}
+                                </option>
+                            {% endfor %}
+                        </select>
+                    </div>
+                    <button type="submit" class="btn btn-success btn-lg w-100">
+                        <i class="fas fa-save"></i> Save Changes
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,176 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="hero-section">
+    <div class="hero-card">
+        <div class="row align-items-center g-4">
+            <div class="col-lg-6">
+                <p class="hero-eyebrow mb-2">Trusted Care • 24/7 Access</p>
+                <h1 class="hero-heading mb-3">Smarter hospital visits start online</h1>
+                <p class="hero-description mb-4">
+                    Manage appointments, stay connected with your doctors, and access your records with an experience designed for speed, clarity, and peace of mind.
+                </p>
+                <div class="hero-actions d-flex flex-wrap gap-3">
+                    <a href="{{ url_for('patient_register') }}" class="btn btn-primary btn-lg">
+                        <i class="fas fa-bolt me-2"></i> Get Started
+                    </a>
+                    <a href="{{ url_for('patient_login') }}" class="btn btn-outline-light btn-lg">
+                        <i class="fas fa-user me-2"></i> Patient Login
+                    </a>
+                    <a href="{{ url_for('doctor_login') }}" class="btn btn-outline-light btn-lg">
+                        <i class="fas fa-user-md me-2"></i> Doctor Login
+                    </a>
+                </div>
+                <div class="d-flex flex-wrap hero-metrics mt-4">
+                    <div class="hero-metric">
+                        <h4>15k+</h4>
+                        <small class="text-white-50">Appointments managed</small>
+                    </div>
+                    <div class="hero-metric">
+                        <h4>98%</h4>
+                        <small class="text-white-50">Positive feedback</small>
+                    </div>
+                    <div class="hero-metric">
+                        <h4>2 min</h4>
+                        <small class="text-white-50">Avg. booking time</small>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-6">
+                <div class="hero-visual">
+                    <div class="d-flex justify-content-between align-items-center mb-3">
+                        <div>
+                            <span class="text-muted text-uppercase fw-semibold small">Upcoming care</span>
+                            <h5 class="mt-1 mb-0">Today's Highlights</h5>
+                        </div>
+                        <span class="badge bg-primary">{{ upcoming_appointments|length }} Live</span>
+                    </div>
+                    <ul class="appointment-mockup">
+                        {% if upcoming_appointments %}
+                            {% for slot in upcoming_appointments %}
+                            <li>
+                                {% set status_class = 'bg-primary' %}
+                                {% if slot.status_name == 'Scheduled' %}
+                                    {% set status_class = 'bg-secondary' %}
+                                {% elif slot.status_name == 'Completed' %}
+                                    {% set status_class = 'bg-success' %}
+                                {% elif slot.status_name == 'Checked-in' %}
+                                    {% set status_class = 'bg-info text-dark' %}
+                                {% elif slot.status_name == 'Cancelled' %}
+                                    {% set status_class = 'bg-danger' %}
+                                {% endif %}
+                                <div>
+                                    <strong class="d-block">{{ slot.start_time }} • {{ slot.specialization_name }}</strong>
+                                    <small class="text-muted">{{ slot.doctor_name }} · {{ slot.display_date }}</small>
+                                </div>
+                                <span class="badge {{ status_class }}">
+                                    {{ slot.status_name }}
+                                </span>
+                            </li>
+                            {% endfor %}
+                        {% else %}
+                            <li class="flex-column align-items-start">
+                                <strong class="d-block">No upcoming visits</strong>
+                                <small class="text-muted">New appointments will appear here automatically.</small>
+                            </li>
+                        {% endif %}
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="mt-5">
+    <div class="row g-4">
+        <div class="col-md-3">
+            <div class="stats-card h-100">
+                <p class="text-muted mb-1">Active Patients</p>
+                <div class="value">12k+</div>
+                <small class="text-muted">Onboarded across specialties</small>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="stats-card h-100">
+                <p class="text-muted mb-1">Doctors</p>
+                <div class="value">180+</div>
+                <small class="text-muted">Verified across 24 departments</small>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="stats-card h-100">
+                <p class="text-muted mb-1">Wait Time Saved</p>
+                <div class="value">35%</div>
+                <small class="text-muted">Average per patient</small>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="stats-card h-100">
+                <p class="text-muted mb-1">Satisfaction</p>
+                <div class="value">4.9/5</div>
+                <small class="text-muted">User-rated experience</small>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="mt-5 text-center">
+    <p class="badge badge-soft mb-2">Why choose us</p>
+    <h2 class="section-heading mb-2">Designed for speed, clarity, and confidence</h2>
+    <p class="section-description mx-auto mb-5">
+        Every interaction is optimized to keep patients, families, and clinicians aligned—so visits feel less stressful and more productive.
+    </p>
+    <div class="row g-4">
+        <div class="col-md-4">
+            <div class="feature-card h-100">
+                <i class="fas fa-calendar-check feature-icon"></i>
+                <h4>Smart booking</h4>
+                <p class="text-muted">See real-time availability, choose preferred specialists, and confirm in seconds.</p>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="feature-card h-100">
+                <i class="fas fa-clock feature-icon"></i>
+                <h4>24/7 access</h4>
+                <p class="text-muted">Manage upcoming care, receive reminders, and make changes from any device.</p>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="feature-card h-100">
+                <i class="fas fa-notes-medical feature-icon"></i>
+                <h4>Coordinated records</h4>
+                <p class="text-muted">Securely review visit summaries, diagnoses, and prescriptions whenever you need them.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="mt-5">
+    <div class="row g-5 align-items-center">
+        <div class="col-lg-5">
+            <p class="badge badge-soft mb-3">How it works</p>
+            <h2 class="section-heading mb-3">Just three steps to better care</h2>
+            <p class="section-description">
+                From registration to recovery, our guided workflow keeps you informed at every point in the journey.
+            </p>
+        </div>
+        <div class="col-lg-7">
+            <div class="timeline">
+                <div class="timeline-step" data-step="1">
+                    <h5 class="mb-1">Create your secure profile</h5>
+                    <p class="mb-0 text-muted">Register once with essential details so we can personalize each visit.</p>
+                </div>
+                <div class="timeline-step" data-step="2">
+                    <h5 class="mb-1">Book with live availability</h5>
+                    <p class="mb-0 text-muted">Filter by specialty, compare slots, and lock in appointments instantly.</p>
+                </div>
+                <div class="timeline-step" data-step="3">
+                    <h5 class="mb-1">Stay informed in real time</h5>
+                    <p class="mb-0 text-muted">Receive reminders, share symptoms, and view prescriptions the moment they’re ready.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+{% endblock %}

@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+
+{% block title %}Book Appointment{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-8">
+        <div class="card">
+            <div class="card-header bg-primary text-white">
+                <h3 class="mb-0"><i class="fas fa-calendar-plus"></i> Book New Appointment</h3>
+            </div>
+            <div class="card-body">
+                <form method="POST">
+                    <div class="mb-3">
+                        <label class="form-label">Select Doctor *</label>
+                        <select name="doctor_id" class="form-select" required id="doctorSelect">
+                            <option value="">Choose a doctor...</option>
+                            {% for doc in doctors %}
+                                <option value="{{ doc.doctor_id }}">
+                                    Dr. {{ doc.first_name }} {{ doc.last_name }} - {{ doc.specialization_name }}
+                                </option>
+                            {% endfor %}
+                        </select>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Appointment Date *</label>
+                            <input type="date" name="appointment_date" class="form-control" min="{{ today }}" required>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Time Slot *</label>
+                            <select name="time_slot_id" class="form-select" required>
+                                <option value="">Select time...</option>
+                                {% for slot in time_slots %}
+                                    <option value="{{ slot.time_slot_id }}">
+                                        {{ slot.start_time }} - {{ slot.end_time }}
+                                    </option>
+                                {% endfor %}
+                            </select>
+                        </div>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Symptoms / Reason for Visit *</label>
+                        <textarea name="symptoms" class="form-control" rows="3" required></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-lg w-100">
+                        <i class="fas fa-check"></i> Confirm Booking
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
